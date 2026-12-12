@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>四項能力自我檢測｜好懂學</title>
+<meta name="description" content="12 題檢測國中自然科四項能力：基本知識與概念、科學資料閱讀與理解、推論與應用、探究規劃與數據分析，完成後立即判讀弱項與建議版本。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#e7edf3; --surface:#ffffff; --surface-2:#eef3f8; --ink:#1f2d3a; --muted:#5b6d7d;
+--line:#c9d6e2; --brand:#3d6b94; --brand-strong:#22364a; --brand-soft:#dbe7f1;
+--accent:#d99a2b; --accent-soft:#fbf0d8; --danger:#b42318; --danger-soft:#fdecea;
+--ok:#2e6b8f; --ok-soft:#e0edf5; --shadow:0 18px 45px rgba(34,54,74,.16);
+--radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0f1821; --surface:#182635; --surface-2:#1f3042; --ink:#edf3f8; --muted:#a7b9c9;
+--line:#32495e; --brand:#7fb0d6; --brand-strong:#bcd7ec; --brand-soft:#243c52;
+--accent:#e8b34b; --accent-soft:#3a2f16; --danger:#ff9a8f; --danger-soft:#3d211d;
+--ok:#8fc7e8; --ok-soft:#1e3648; --shadow:0 18px 45px rgba(0,0,0,.4);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; background-color:var(--bg); color:var(--ink);
+background-image:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0);
+background-size:22px 22px;
+font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+line-height:1.65; -webkit-font-smoothing:antialiased;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit; cursor:pointer}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 56px}
+/* ---------- header / hero ---------- */
+.brandrow{display:flex;align-items:center;gap:12px;padding:6px 2px 18px}
+.logo{width:46px;height:46px;flex:0 0 auto;color:var(--brand)}
+.brandname{font-weight:900;font-size:1.05rem;letter-spacing:.02em;line-height:1.3}
+.brandsub{color:var(--muted);font-size:.85rem;line-height:1.35}
+.slogan{margin-left:auto;text-align:right;color:var(--brand);font-weight:700;font-size:.92rem;white-space:nowrap}
+.hero{
+background:linear-gradient(150deg,var(--brand-strong),var(--brand) 68%);
+color:#fff;border-radius:26px;padding:34px 28px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(150deg,#142433,#2f5b82 72%)}}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border:2px solid rgba(255,255,255,.16);border-radius:50%}
+.hero::before{content:"";position:absolute;right:-20px;top:-20px;width:130px;height:130px;border:2px solid rgba(255,255,255,.12);border-radius:50%}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.25;margin:0 0 12px;position:relative;z-index:1}
+.hero p{margin:0;max-width:38em;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.hstat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;min-width:104px}
+.hstat b{display:block;font-size:1.35rem;line-height:1.2}
+.hstat span{font-size:.82rem;color:rgba(255,255,255,.85)}
+/* ---------- cards & sections ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;margin-top:18px;box-shadow:0 6px 22px rgba(34,54,74,.08)}
+.card h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;margin:0 0 8px;line-height:1.4}
+.card h3{font-size:1.05rem;margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.abilities{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ability{border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:16px}
+.ability .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;font-size:.9rem;margin-bottom:8px}
+@media (prefers-color-scheme: dark){.ability .no{color:#142433}}
+.ability b{display:block;line-height:1.45}
+.ability p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.data-note{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.data-note .txt{flex:1 1 280px}
+.minichart{flex:0 1 300px;width:100%}
+.minichart svg{width:100%;height:auto;display:block}
+.source{color:var(--muted);font-size:.8rem;margin-top:6px}
+/* grade picker */
+.grade-label{font-weight:700;margin:20px 0 10px}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grade-btn{
+min-height:56px;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+border-radius:14px;font-weight:700;font-size:1.05rem;padding:10px 6px;transition:border-color.15s,background.15s;
+}
+.grade-btn small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.grade-btn[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-strong)}
+.start-btn{
+display:block;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:16px;
+background:var(--brand);color:#fff;font-size:1.15rem;font-weight:900;letter-spacing:.04em;
+box-shadow:0 10px 24px rgba(34,54,74,.32);
+}
+@media (prefers-color-scheme: dark){.start-btn{color:#142433}}
+.start-btn:active{transform:translateY(1px)}
+.rules{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;color:var(--muted);font-size:.9rem}
+.rules span::before{content:"— ";color:var(--accent);font-weight:900}
+/* ---------- quiz ---------- */
+.hidden{display:none!important}
+.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qcount{font-weight:900;white-space:nowrap}
+.qcount span{color:var(--muted);font-weight:500}
+.progress{flex:1;height:10px;background:var(--brand-soft);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width.3s ease}
+.timer{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.92rem}
+.qtag{display:inline-block;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);border-radius:99px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-bottom:12px}
+.qtext{font-size:1.18rem;font-weight:700;line-height:1.6;margin:0 0 18px}
+.qvisual{border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:16px 14px 10px;margin:0 0 18px}
+.qvisual svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.qvisual table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.qvisual th,.qvisual td{border:1px solid var(--line);padding:9px 8px;text-align:center;background:var(--surface)}
+.qvisual th{background:var(--brand-soft);font-weight:700}
+.qvisual figcaption{text-align:center;color:var(--muted);font-size:.85rem;padding:8px 0 4px}
+.options{display:grid;gap:10px}
+.opt{
+display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:58px;
+border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;
+padding:14px 16px;font-size:1.02rem;line-height:1.55;transition:border-color.15s,background.15s;
+}
+.opt .letter{
+flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);
+display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;margin-top:1px;color:var(--muted);
+}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.opt[aria-pressed="true"] .letter{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){.opt[aria-pressed="true"] .letter{color:#142433}}
+.quiz-nav{display:flex;gap:10px;margin-top:22px}
+.btn{
+min-height:54px;border-radius:14px;padding:12px 22px;font-weight:800;font-size:1rem;
+border:2px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
+display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;flex:1}
+@media (prefers-color-scheme: dark){.btn.primary{color:#142433}}
+.btn.primary:disabled{opacity:.38;cursor:not-allowed}
+.btn.ghost{flex:0 0 auto}
+.btn.ghost:disabled{opacity:.38;cursor:not-allowed}
+/* ---------- result ---------- */
+.score-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.score-num{font-family:"Noto Serif TC",serif;font-size:3.4rem;font-weight:900;line-height:1;color:var(--brand-strong)}
+.score-num small{font-size:1.2rem;color:var(--muted);font-weight:700}
+.score-meta{flex:1 1 260px}
+.score-meta h2{margin-bottom:4px}
+.bars{margin-top:22px;display:grid;gap:16px}
+.bar-row .bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bar-row .bar-head b{line-height:1.45}
+.status{font-size:.82rem;font-weight:800;border-radius:99px;padding:2px 11px;white-space:nowrap}
+.status.s3{background:var(--ok-soft);color:var(--ok)}
+.status.s2{background:var(--brand-soft);color:var(--brand-strong)}
+.status.s1{background:var(--accent-soft);color:var(--ink)}
+.status.s0{background:var(--danger-soft);color:var(--danger)}
+.bar-track{height:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;border-radius:99px;background:var(--brand);transition:width.6s ease}
+.bar-fill.low{background:var(--accent)}
+.bar-fill.zero{background:var(--danger)}
+.bar-row p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+.diagnosis{border:2px solid var(--accent);background:var(--accent-soft);border-radius:16px;padding:18px;margin-top:22px}
+.diagnosis h3{margin-bottom:6px}
+.diagnosis p{margin:0}
+.version-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:18px;margin-top:14px}
+.version-badge{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;color:var(--brand-strong);white-space:nowrap}
+.version-box p{flex:1 1 260px;margin:0}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result-actions .btn{flex:1 1 200px}
+.copy-ok{color:var(--ok);font-weight:700;font-size:.9rem;margin-top:10px;min-height:1.4em}
+/* review */
+.review-item{border-top:1px solid var(--line);padding:16px 0}
+.review-item:first-of-type{border-top:0}
+.review-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.mark{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;margin-top:2px}
+.mark.right{background:var(--ok-soft);color:var(--ok)}
+.mark.wrong{background:var(--danger-soft);color:var(--danger)}
+.review-item .rq{font-weight:700;flex:1 1 240px;line-height:1.55}
+.review-item .ra{margin:8px 0 0 38px;font-size:.94rem}
+.review-item .ra .yours-wrong{color:var(--danger);font-weight:700}
+.review-item .ra .correct{color:var(--ok);font-weight:700}
+.review-item .exp{margin:6px 0 0 38px;color:var(--muted);font-size:.94rem}
+/* product */
+.product-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.product-head .txt{flex:1 1 300px}
+.price-note{font-weight:900;color:var(--brand-strong);white-space:nowrap;font-size:1.05rem}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.shop-card{
+display:block;border:2px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);
+background:var(--surface);min-height:96px;position:relative;
+}
+.shop-card b{display:block;font-size:1.05rem;line-height:1.45;padding-right:6px}
+.shop-card span{color:var(--muted);font-size:.88rem;display:block;margin-top:4px}
+.shop-card .go{color:var(--brand);font-weight:800;font-size:.9rem;margin-top:10px;display:block}
+.shop-card.recommended{border-color:var(--accent);background:var(--accent-soft)}
+.rec-badge{
+position:absolute;top:-11px;right:12px;background:var(--accent);color:#2a1d02;font-size:.78rem;
+font-weight:900;border-radius:99px;padding:2px 11px;
+}
+.shop-card.wide{grid-column:1 / -1}
+.line-cta{
+display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px;
+border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:18px;
+}
+.line-cta p{flex:1 1 280px;margin:0}
+.line-btn{background:#06c755;border-color:#06c755;color:#fff;flex:0 0 auto}
+footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center;line-height:1.8}
+@media (max-width:640px){
+.wrap{padding:14px 12px 48px}
+.hero{padding:26px 20px 22px}
+.card{padding:22px 18px}
+.abilities{grid-template-columns:1fr}
+.shop-grid{grid-template-columns:1fr}
+.slogan{display:none}
+.qtext{font-size:1.1rem}
+.review-item .ra,.review-item .exp{margin-left:0}
+}
+.hero-abilities{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;position:relative;z-index:1}
+.hability{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;text-align:center}
+.hability .e{display:block;font-size:1.55rem;line-height:1.3}
+.hability span{font-size:.8rem;color:rgba(255,255,255,.92);font-weight:700;line-height:1.4;display:block}
+.ability-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ability-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex:0 0 auto}
+.ability:nth-child(1) .ability-icon{background:#dbe7f1}
+.ability:nth-child(2) .ability-icon{background:#e2e2f2}
+.ability:nth-child(3) .ability-icon{background:#fbf0d8}
+.ability:nth-child(4) .ability-icon{background:#eadff2}
+@media (prefers-color-scheme: dark){
+.ability:nth-child(1) .ability-icon{background:#243c52}
+.ability:nth-child(2) .ability-icon{background:#2c2f4d}
+.ability:nth-child(3) .ability-icon{background:#3a2f16}
+.ability:nth-child(4) .ability-icon{background:#352a47}
+}
+.ability .no{margin-bottom:0}
+.shop-icon{display:block;font-size:1.7rem;line-height:1.3;margin-bottom:6px}
+.opt:hover{border-color:var(--brand)}
+.shop-card:hover{border-color:var(--brand)}
+.grade-btn:hover{border-color:var(--brand)}
+.progress i{background:linear-gradient(90deg,var(--brand),var(--accent))}
+.bar-fill{background:linear-gradient(90deg,var(--brand-strong),var(--brand))}
+#diagTitle::before{content:"🎯 "}
+.version-badge::before{content:"📘 "}
+.qtag{font-size:.88rem;padding:4px 14px}
+@media (max-width:640px){.hero-abilities{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brandrow">
+<svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.5"/>
+<path d="M32 22c-3.2-2.6-7.4-3.6-12-3.2v23c4.6-.4 8.8.6 12 3.2 3.2-2.6 7.4-3.6 12-3.2v-23c-4.6-.4-8.8.6-12 3.2Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 22v23" stroke="currentColor" stroke-width="3"/>
+</svg>
+<div>
+<div class="brandname">好懂學｜國中自然・社會學習館</div>
+<div class="brandsub">自然科四項能力自我檢測</div>
+</div>
+<div class="slogan">把難的，變好懂。</div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+<div class="hero">
+<h1>孩子自然科卡在哪一項能力？<br>12 題完成初步判讀</h1>
+<p>國中教育會考自然科測驗的不只是知識記憶，而是四項能力。本檢測依四項能力各設計 3 題，完成後立即呈現各項表現、主要卡點，以及建議的加強方向與教材版本。</p>
+<div class="hero-stats">
+<div class="hstat"><b>📝 12 題</b><span>四項能力各 3 題</span></div>
+<div class="hstat"><b>⏱️ 約 10 分鐘</b><span>手機點選作答</span></div>
+<div class="hstat"><b>🎯 立即判讀</b><span>完成即顯示結果</span></div>
+</div>
+<div class="hero-abilities">
+<div class="hability"><span class="e" aria-hidden="true">📚</span><span>基本知識<br>與概念</span></div>
+<div class="hability"><span class="e" aria-hidden="true">📊</span><span>科學資料<br>閱讀與理解</span></div>
+<div class="hability"><span class="e" aria-hidden="true">💡</span><span>推論<br>與應用</span></div>
+<div class="hability"><span class="e" aria-hidden="true">🔬</span><span>探究規劃<br>與數據分析</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🧭 四項能力，分別檢測什麼</h2>
+<p class="muted" style="margin:0">分數相同，卡點可能完全不同。先確認能力落點，後續加強才有方向。</p>
+<div class="abilities">
+<div class="ability"><div class="ability-top"><span class="ability-icon" aria-hidden="true">📚</span><span class="no">1</span></div><b>基本知識與概念</b><p>課本核心概念是否建立完整，能否正確辨識與提取。</p></div>
+<div class="ability"><div class="ability-top"><span class="ability-icon" aria-hidden="true">📊</span><span class="no">2</span></div><b>科學資料閱讀與理解</b><p>能否讀懂圖表、數據與題幹資料，擷取正確訊息。</p></div>
+<div class="ability"><div class="ability-top"><span class="ability-icon" aria-hidden="true">💡</span><span class="no">3</span></div><b>推論與應用</b><p>題目更換情境後，能否運用原理完成推論與判斷。</p></div>
+<div class="ability"><div class="ability-top"><span class="ability-icon" aria-hidden="true">🔬</span><span class="no">4</span></div><b>探究規劃與數據分析</b><p>能否辨識實驗變因、對照設計，並正確處理數據。</p></div>
+</div>
+</div>
+
+<div class="card">
+<div class="data-note">
+<div class="txt">
+<h2>📈 自然科 A 級比例，長期偏低</h2>
+<p style="margin:0">111 至 115 年國中教育會考，自然科 A（精熟）比例介於 <strong>15.66% 至 18.30%</strong>。實驗與圖表題占分逐年提高，僅靠背誦難以取得高分，能力落點的確認更為重要。</p>
+<p class="source">資料來源：臺師大心測中心 111–115 年國中教育會考統計</p>
+</div>
+<div class="minichart" aria-label="111 至 115 年自然科 A 級比例長條圖">
+<svg viewBox="0 0 300 170" role="img">
+<line x1="14" y1="140" x2="292" y2="140" stroke="var(--line)" stroke-width="2"/>
+<g fill="var(--brand)">
+<rect x="26" y="62" width="36" height="78" rx="5"/>
+<rect x="82" y="54" width="36" height="86" rx="5"/>
+<rect x="138" y="53" width="36" height="87" rx="5"/>
+<rect x="194" y="48" width="36" height="92" rx="5" fill="var(--accent)"/>
+<rect x="250" y="53" width="36" height="87" rx="5"/>
+</g>
+<g fill="var(--ink)" font-size="11.5" font-weight="700" text-anchor="middle">
+<text x="44" y="54">15.66%</text><text x="100" y="46">17.13%</text>
+<text x="156" y="45">17.33%</text><text x="212" y="40">18.30%</text>
+<text x="268" y="45">17.41%</text>
+</g>
+<g fill="var(--muted)" font-size="12" text-anchor="middle">
+<text x="44" y="160">111年</text><text x="100" y="160">112年</text>
+<text x="156" y="160">113年</text><text x="212" y="160">114年</text>
+<text x="268" y="160">115年</text>
+</g>
+</svg>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>✏️ 開始檢測</h2>
+<p class="muted" style="margin:0">請先選擇孩子目前年級，判讀完成後將對應建議的教材冊別。作答時請獨立完成，不查閱資料，結果較能反映實際能力落點。</p>
+<div class="grade-label" id="gradeLabel">孩子目前年級</div>
+<div class="grades" role="group" aria-labelledby="gradeLabel">
+<button type="button" class="grade-btn" data-grade="國一" aria-pressed="false">🌿 國一<small>生物</small></button>
+<button type="button" class="grade-btn" data-grade="國二" aria-pressed="false">⚗️ 國二<small>理化</small></button>
+<button type="button" class="grade-btn" data-grade="國三" aria-pressed="false">🎯 國三<small>理化・地科</small></button>
+</div>
+<button type="button" class="start-btn" id="startBtn">開始檢測 →</button>
+<div class="rules">
+<span>共 12 題，逐題作答</span>
+<span>可返回上一題修改</span>
+<span>完成後立即顯示判讀與逐題解析</span>
+</div>
+</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="hidden" aria-live="polite">
+<div class="card">
+<div class="quiz-top">
+<div class="qcount">第 <span id="qNow">1</span> 題 <span>/ 12</span></div>
+<div class="progress" aria-hidden="true"><i id="progressBar" style="width:8.3%"></i></div>
+<div class="timer" id="timer">00:00</div>
+</div>
+<span class="qtag" id="qTag"></span>
+<p class="qtext" id="qText"></p>
+<figure class="qvisual hidden" id="qVisual"></figure>
+<div class="options" id="options"></div>
+<div class="quiz-nav">
+<button type="button" class="btn ghost" id="prevBtn">← 上一題</button>
+<button type="button" class="btn primary" id="nextBtn" disabled>下一題</button>
+</div>
+</div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="result" class="hidden">
+<div class="card">
+<div class="score-hero">
+<div class="score-num"><span id="totalScore">0</span><small> / 12</small></div>
+<div class="score-meta">
+<h2 id="resultTitle">檢測判讀結果</h2>
+<p class="muted" style="margin:0" id="resultMeta"></p>
+</div>
+</div>
+<div class="bars" id="bars"></div>
+<div class="diagnosis">
+<h3 id="diagTitle"></h3>
+<p id="diagText"></p>
+</div>
+<div class="version-box">
+<div class="version-badge" id="versionBadge"></div>
+<p id="versionText"></p>
+</div>
+<div class="result-actions">
+<button type="button" class="btn primary" id="copyBtn">📋 複製判讀摘要</button>
+<button type="button" class="btn" id="retakeBtn">🔄 重新檢測</button>
+</div>
+<p class="copy-ok" id="copyOk" aria-live="polite"></p>
+<p class="small muted" style="margin:6px 0 0">判讀摘要可貼至好懂學官方 Line，並告知孩子年級，將協助確認對應的冊別與版本。本檢測每項能力 3 題，屬初步判讀，不能取代完整測驗；若結果與平時表現落差較大，建議間隔數日後再次檢測。</p>
+</div>
+
+<div class="card">
+<h2>🔍 逐題解析</h2>
+<p class="muted" style="margin:0 0 8px">逐題對照作答與正確答案，確認錯誤屬於觀念、判讀、推論或實驗設計問題。</p>
+<div id="review"></div>
+</div>
+
+<div class="card" id="productCard">
+<div class="product-head">
+<div class="txt">
+<h2>🧪「實驗與圖表素養」專攻卷</h2>
+<p style="margin:0">108 課綱會考自然科，實驗與圖表題占分逐年提高。本專攻卷針對觀念建立、圖表判讀、實驗設計、素養推論四項核心能力，逐回系統訓練。全套 4 冊、25 回、1,250 題，每回 50 題獨立裝訂，附逐題詳解本；基礎、標準、衝刺三階分級，依檢測判讀與孩子程度選擇版本。</p>
+</div>
+<div class="price-note">單回 $219</div>
+</div>
+<div class="shop-grid" id="shopGrid"></div>
+<div class="line-cta">
+<p><strong>不確定應選擇哪一冊或哪一版本？</strong><br><span class="muted">將判讀摘要貼至官方 Line，並告知孩子年級與不懂的主題，將協助確認對應的冊別。</span></p>
+<a class="btn line-btn" href="https://lin.ee/NMfB93B" target="_blank" rel="noopener">💬 加入官方 Line</a>
+</div>
+</div>
+</section>
+
+<footer>
+好懂學｜國中自然・社會學習館<br>
+🌱 把難的，變好懂。
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var ABILITIES = [
+{ key:"basic", emoji:"📚", name:"基本知識與概念",
+desc:"核心概念的建立與提取",
+weak:"概念基礎尚未穩固，後續圖表判讀與推論將連帶受影響。建議先以彩色心智圖與康乃爾筆記重建知識架構，再進入題目訓練，效果較為確實。",
+strong:"核心概念建立完整，可作為其餘三項能力的基礎。"},
+{ key:"reading", emoji:"📊", name:"科學資料閱讀與理解",
+desc:"圖表、數據與題幹資料的判讀",
+weak:"主要卡點在圖表判讀。建議由「實驗與圖表素養」專攻卷的圖表題開始練習，依序訓練辨識座標軸與單位、讀取關鍵數據、判讀變化趨勢，再對照題幹條件作答。",
+strong:"圖表與數據判讀能力穩固，能正確擷取題目所需訊息。"},
+{ key:"reason", emoji:"💡", name:"推論與應用",
+desc:"原理移轉至新情境的推論判斷",
+weak:"概念可能已經理解，但移轉至新情境時容易失分。建議練習作答前先標出已知條件與所求，再判斷適用原理；專攻卷的素養推論題即針對此能力逐回訓練。",
+strong:"能將原理正確移轉至新情境，推論判斷穩固。"},
+{ key:"inquiry", emoji:"🔬", name:"探究規劃與數據分析",
+desc:"實驗變因、對照設計與數據處理",
+weak:"實驗設計與數據處理尚待加強，常見問題包括變因混淆、對照組功能不清與異常數據處理不當。建議由專攻卷的實驗設計題開始，系統練習操縱、控制與應變變因的辨識。",
+strong:"實驗變因與數據處理判斷正確，探究能力穩固。"}
+];
+
+var ENZYME_CHART =
+'<svg viewBox="0 0 520 300" role="img" aria-label="酵素活性與溫度關係折線圖">' +
+'<line x1="70" y1="20" x2="70" y2="250" stroke="var(--muted)" stroke-width="2"/>' +
+'<line x1="70" y1="250" x2="490" y2="250" stroke="var(--muted)" stroke-width="2"/>' +
+'<g stroke="var(--line)" stroke-width="1">' +
+'<line x1="70" y1="195" x2="490" y2="195"/><line x1="70" y1="140" x2="490" y2="140"/><line x1="70" y1="85" x2="490" y2="85"/></g>' +
+'<polyline points="130,206 240,118 350,30 460,162" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
+'<g fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5">' +
+'<circle cx="130" cy="206" r="8"/><circle cx="240" cy="118" r="8"/><circle cx="350" cy="30" r="8"/><circle cx="460" cy="162" r="8"/></g>' +
+'<g fill="var(--ink)" font-size="16" font-weight="700" text-anchor="middle">' +
+'<text x="130" y="190">20</text><text x="240" y="102">60</text><text x="350" y="16">100</text><text x="460" y="146">40</text></g>' +
+'<g fill="var(--ink)" font-size="17" text-anchor="middle">' +
+'<text x="130" y="280">25°C</text><text x="240" y="280">35°C</text><text x="350" y="280">45°C</text><text x="460" y="280">55°C</text></g>' +
+'<text x="26" y="135" fill="var(--muted)" font-size="15" text-anchor="middle" transform="rotate(-90 26 135)">酵素活性</text>' +
+'</svg><figcaption>圖：酵素活性與溫度的關係</figcaption>';
+
+var RAIN_CHART =
+'<svg viewBox="0 0 520 300" role="img" aria-label="某地一週降雨量長條圖">' +
+'<line x1="60" y1="20" x2="60" y2="250" stroke="var(--muted)" stroke-width="2"/>' +
+'<line x1="60" y1="250" x2="500" y2="250" stroke="var(--muted)" stroke-width="2"/>' +
+'<g fill="var(--brand)">' +
+'<rect x="170" y="195" width="56" height="55" rx="6"/>' +
+'<rect x="255" y="30" width="56" height="220" rx="6" fill="var(--accent)"/>' +
+'<rect x="340" y="85" width="56" height="165" rx="6"/></g>' +
+'<g fill="var(--ink)" font-size="16" font-weight="700" text-anchor="middle">' +
+'<text x="113" y="240">0</text><text x="198" y="183">5</text><text x="283" y="18">20</text><text x="368" y="73">15</text><text x="453" y="240">0</text></g>' +
+'<g fill="var(--ink)" font-size="17" text-anchor="middle">' +
+'<text x="113" y="280">週一</text><text x="198" y="280">週二</text><text x="283" y="280">週三</text><text x="368" y="280">週四</text><text x="453" y="280">週五</text></g>' +
+'<text x="24" y="135" fill="var(--muted)" font-size="15" text-anchor="middle" transform="rotate(-90 24 135)">降雨量（mm）</text>' +
+'</svg><figcaption>圖：某地一週降雨量</figcaption>';
+
+var DENSITY_TABLE =
+'<table><thead><tr><th>物體</th><th>甲</th><th>乙</th><th>丙</th></tr></thead>' +
+'<tbody><tr><th>質量（g）</th><td>20</td><td>30</td><td>20</td></tr>' +
+'<tr><th>體積（cm³）</th><td>10</td><td>10</td><td>20</td></tr></tbody></table>' +
+'<figcaption>表：甲、乙、丙三物體的質量與體積</figcaption>';
+
+/* ability: index into ABILITIES; answer: index into options */
+var QUESTIONS = [
+{ ability:0, text:"光合作用過程中，植物釋放出的氣體主要是下列何者？",
+options:["二氧化碳","氧氣","氮氣","水蒸氣"], answer:1,
+exp:"光合作用利用二氧化碳與水製造養分，並釋放氧氣。"},
+{ ability:0, text:"下列何者是化學變化？",
+options:["冰融化成水","鐵釘生鏽","糖溶解於水","玻璃破裂"], answer:1,
+exp:"生鏽生成了新物質，屬於化學變化；融化、溶解與破裂均未生成新物質，屬於物理變化。"},
+{ ability:0, text:"地球自轉一圈約需多少時間？",
+options:["1 小時","12 小時","24 小時","365 天"], answer:2,
+exp:"地球自轉一圈約需 24 小時，造成晝夜交替；約 365 天為地球繞太陽公轉一圈的時間。"},
+{ ability:1, text:"酵素活性與溫度關係如下圖。活性最高時的溫度為何？", visual:ENZYME_CHART,
+options:["25°C","35°C","45°C","55°C"], answer:2,
+exp:"判讀折線圖時，先找出曲線最高點，再對照橫軸溫度。活性 100 為最高，對應溫度為 45°C。"},
+{ ability:1, text:"某地一週降雨量如下圖。降雨量最多的是哪一天？", visual:RAIN_CHART,
+options:["週二","週三","週四","週五"], answer:1,
+exp:"長條圖中週三的降雨量為 20 mm，為一週之中最高。"},
+{ ability:1, text:"甲、乙、丙三物體的質量與體積如下表。密度最大的是何者？", visual:DENSITY_TABLE,
+options:["甲","乙","丙","三者相同"], answer:1,
+exp:"密度＝質量÷體積。甲為 2 g/cm³、乙為 3 g/cm³、丙為 1 g/cm³，故乙的密度最大。"},
+{ ability:2, text:"植物放在黑暗處三天後，葉片澱粉檢測呈現黃褐色（無澱粉）。由此可推論下列何者？",
+options:["光合作用需要光","呼吸作用停止","葉片死亡","澱粉被蟲吃掉"], answer:0,
+exp:"黑暗中葉片無法進行光合作用製造澱粉，原有澱粉亦逐漸消耗，檢測呈黃褐色，顯示光合作用需要光。"},
+{ ability:2, text:"冬天窗戶內側出現水珠，主要原因是下列何者？",
+options:["窗外雨水滲入","室內水蒸氣遇冷凝結","玻璃融化","空氣液化"], answer:1,
+exp:"室內空氣中的水蒸氣接觸冰冷的玻璃，溫度下降而凝結成小水珠，附著於窗戶內側。"},
+{ ability:2, text:"相同體積的木塊與鐵塊放入水中，木塊浮、鐵塊沉。由此可知下列何者？",
+options:["木塊質量較大","鐵塊密度較大","木塊體積較大","水對鐵塊沒有浮力"], answer:1,
+exp:"兩者體積相同，鐵塊質量較大，密度大於水而下沉；木塊密度小於水而上浮。水對兩者均有浮力作用。"},
+{ ability:3, text:"探討光照強度對植物生長的影響，下列何者是操縱變因？",
+options:["植物種類","光照強度","澆水量","盆栽大小"], answer:1,
+exp:"操縱變因是實驗中刻意改變的因素。本實驗探討光照強度的影響，故光照強度為操縱變因，其餘條件應保持相同。"},
+{ ability:3, text:"實驗組與對照組除了要探討的因素外，其他條件應如何處理？",
+options:["全部不同","保持相同","隨意設定","只控制一項"], answer:1,
+exp:"除操縱變因外，其餘條件須保持相同，兩組結果的差異才能歸因於所探討的因素。"},
+{ ability:3, text:"測量同一物體長度三次得 10.1、10.2、15.0 公分，下列處理何者最合理？",
+options:["取平均 11.8","檢查 15.0 是否測量錯誤，必要時重測","取最大值","取最小值"], answer:1,
+exp:"15.0 公分與其餘兩次測量差異過大，屬異常值。應先檢查是否測量或記錄錯誤，必要時重新測量，不宜直接平均。"}
+];
+
+var PRODUCTS = [
+{ name:"國一生物", emoji:"🌿", note:"6 回・生物科專攻訓練", url:"https://s.shopee.tw/40ioGAgclu", grade:"國一"},
+{ name:"國二理化", emoji:"⚗️", note:"7 回・理化科專攻訓練", url:"https://s.shopee.tw/4Vf4rCoGeF", grade:"國二"},
+{ name:"國三理化", emoji:"🧲", note:"6 回・理化科專攻訓練", url:"https://s.shopee.tw/BW5hAfqOf", grade:"國三"},
+{ name:"地科與跨科", emoji:"🌍", note:"6 回・地球科學與跨科整合", url:"https://s.shopee.tw/AKcrnmAajS", grade:"國三"},
+{ name:"單冊／全套合購", emoji:"📚", note:"全套 4 冊・25 回・1,250 題，亦可單冊選購", url:"https://s.shopee.tw/1BOct2yG7w", grade:"全套", wide:true}
+];
+
+var LETTERS = ["A","B","C","D"];
+var grade = "";
+var answers = new Array(QUESTIONS.length).fill(-1);
+var current = 0;
+var startTime = null, timerId = null, elapsedSec = 0;
+var summaryText = "";
+
+var $ = function(id){ return document.getElementById(id);};
+
+/* grade picker */
+var gradeBtns = document.querySelectorAll(".grade-btn");
+gradeBtns.forEach(function(btn){
+btn.addEventListener("click", function(){
+gradeBtns.forEach(function(b){ b.setAttribute("aria-pressed","false");});
+btn.setAttribute("aria-pressed","true");
+grade = btn.getAttribute("data-grade");
+});
+});
+
+function fmtTime(sec){
+var m = Math.floor(sec/60), s = sec % 60;
+return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function startTimer(){
+startTime = Date.now(); elapsedSec = 0;
+$("timer").textContent = "00:00";
+clearInterval(timerId);
+timerId = setInterval(function(){
+elapsedSec = Math.floor((Date.now()-startTime)/1000);
+$("timer").textContent = fmtTime(elapsedSec);
+}, 1000);
+}
+
+function renderQuestion(){
+var q = QUESTIONS[current];
+$("qNow").textContent = current+1;
+$("progressBar").style.width = ((current+1)/QUESTIONS.length*100)+"%";
+$("qTag").textContent = ABILITIES[q.ability].emoji+" 能力 "+(q.ability+1)+"｜"+ABILITIES[q.ability].name;
+$("qText").textContent = q.text;
+var vis = $("qVisual");
+if(q.visual){ vis.innerHTML = q.visual; vis.classList.remove("hidden");}
+else { vis.innerHTML = ""; vis.classList.add("hidden");}
+
+var box = $("options");
+box.innerHTML = "";
+q.options.forEach(function(opt, i){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+b.setAttribute("aria-pressed", answers[current]===i? "true": "false");
+var letter = document.createElement("span");
+letter.className = "letter"; letter.textContent = LETTERS[i];
+var label = document.createElement("span");
+label.textContent = opt;
+b.appendChild(letter); b.appendChild(label);
+b.addEventListener("click", function(){
+answers[current] = i;
+box.querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed","false");});
+b.setAttribute("aria-pressed","true");
+$("nextBtn").disabled = false;
+});
+box.appendChild(b);
+});
+
+$("prevBtn").disabled = current===0;
+var next = $("nextBtn");
+next.textContent = current===QUESTIONS.length-1? "完成檢測，查看判讀 ✓": "下一題 →";
+next.disabled = answers[current] < 0;
+}
+
+$("startBtn").addEventListener("click", function(){
+answers = new Array(QUESTIONS.length).fill(-1);
+current = 0;
+$("intro").classList.add("hidden");
+$("result").classList.add("hidden");
+$("quiz").classList.remove("hidden");
+renderQuestion();
+startTimer();
+window.scrollTo({top:0, behavior:"smooth"});
+});
+
+$("prevBtn").addEventListener("click", function(){
+if(current>0){ current--; renderQuestion(); window.scrollTo({top:0, behavior:"smooth"});}
+});
+
+$("nextBtn").addEventListener("click", function(){
+if(answers[current] < 0) return;
+if(current < QUESTIONS.length-1){
+current++; renderQuestion(); window.scrollTo({top:0, behavior:"smooth"});
+} else {
+finish();
+}
+});
+
+function statusOf(score){
+if(score===3) return {label:"穩固", cls:"s3"};
+if(score===2) return {label:"尚可", cls:"s2"};
+if(score===1) return {label:"待加強", cls:"s1"};
+return {label:"優先補強", cls:"s0"};
+}
+
+function finish(){
+clearInterval(timerId);
+elapsedSec = Math.floor((Date.now()-startTime)/1000);
+
+var scores = [0,0,0,0];
+QUESTIONS.forEach(function(q,i){
+if(answers[i]===q.answer) scores[q.ability]++;
+});
+var total = scores.reduce(function(a,b){return a+b;},0);
+var min = Math.min.apply(null, scores);
+var weakest = [];
+scores.forEach(function(s,i){ if(s===min) weakest.push(i);});
+var weakCount = scores.filter(function(s){ return s<=1;}).length;
+
+/* version recommendation */
+var version, versionReason;
+if(total>=10 && min>=2){
+version = "建議版本：衝刺版";
+versionReason = "四項能力均達尚可以上，基礎與判讀能力穩固。建議選擇衝刺版，以較高難度的實驗與圖表題維持手感，並針對會考規格進行限時訓練。";
+} else if(total<=5 || weakCount>=3){
+version = "建議版本：基礎版";
+versionReason = "多項能力尚在建立階段，建議選擇基礎版，由觀念建立與基本題型逐步累積，待各項能力穩定後再銜接標準版，避免直接進入高難度題目而影響學習信心。";
+} else {
+version = "建議版本：標準版";
+versionReason = "整體具備一定基礎，建議選擇標準版，並依下方判讀優先加強卡點能力；待該項能力穩定後，可再銜接衝刺版。";
+}
+
+/* diagnosis */
+var diagTitle, diagText;
+if(min===3){
+diagTitle = "判讀：四項能力表現均衡且穩固";
+diagText = "本次檢測四項能力均全數答對，概念、圖表判讀、推論與實驗設計均無明顯弱點。後續重點在於維持訓練強度，並以完整回數的限時練習確認穩定度。";
+} else {
+var names = weakest.map(function(i){ return "「"+ABILITIES[i].name+"」";}).join("、");
+diagTitle = weakest.length>1
+? "判讀：目前優先補強 "+names
+: "判讀：目前主要卡點為 "+names;
+diagText = weakest.map(function(i){ return ABILITIES[i].weak;}).join(" ");
+if(weakest.indexOf(1) === -1 && scores[1]<=1){
+diagText += " " + ABILITIES[1].weak;
+}
+}
+
+/* header */
+$("totalScore").textContent = total;
+$("resultTitle").textContent = "檢測判讀結果";
+var metaParts = [];
+if(grade) metaParts.push(grade);
+metaParts.push("作答時間 "+fmtTime(elapsedSec));
+metaParts.push("答對 "+total+"／12 題");
+$("resultMeta").textContent = metaParts.join("・");
+
+/* bars */
+var bars = $("bars");
+bars.innerHTML = "";
+ABILITIES.forEach(function(ab, i){
+var s = scores[i], st = statusOf(s);
+var row = document.createElement("div");
+row.className = "bar-row";
+var fillCls = s===0? "bar-fill zero": (s===1? "bar-fill low": "bar-fill");
+row.innerHTML =
+'<div class="bar-head"><b>'+ab.emoji+' 能力 '+(i+1)+'｜'+ab.name+'</b>' +
+'<span class="status '+st.cls+'">'+s+'／3・'+st.label+'</span></div>' +
+'<div class="bar-track"><div class="'+fillCls+'" style="width:'+(s/3*100)+'%"></div></div>' +
+'<p>'+ab.desc+'。'+(s>=2? ab.strong: ab.weak)+'</p>';
+bars.appendChild(row);
+});
+
+$("diagTitle").textContent = diagTitle;
+$("diagText").textContent = diagText;
+$("versionBadge").textContent = version;
+$("versionText").textContent = versionReason;
+
+/* review */
+var review = $("review");
+review.innerHTML = "";
+QUESTIONS.forEach(function(q, i){
+var right = answers[i]===q.answer;
+var item = document.createElement("div");
+item.className = "review-item";
+var yourLine = right
+? '<span class="correct">作答：'+LETTERS[answers[i]]+'．'+q.options[answers[i]]+'（正確）</span>'
+: '<span class="yours-wrong">作答：'+LETTERS[answers[i]]+'．'+q.options[answers[i]]+'</span>' +
+'　<span class="correct">正確答案：'+LETTERS[q.answer]+'．'+q.options[q.answer]+'</span>';
+item.innerHTML =
+'<div class="review-head"><span class="mark '+(right?"right":"wrong")+'">'+(right?"✓":"✕")+'</span>' +
+'<span class="rq">第 '+(i+1)+' 題（'+ABILITIES[q.ability].emoji+' '+ABILITIES[q.ability].name+'）<br>'+q.text+'</span></div>' +
+'<p class="ra">'+yourLine+'</p>' +
+'<p class="exp">解析：'+q.exp+'</p>';
+review.appendChild(item);
+});
+
+/* products with recommendation highlight */
+var grid = $("shopGrid");
+grid.innerHTML = "";
+PRODUCTS.forEach(function(p){
+var recommended = grade? (p.grade===grade): (p.grade==="全套");
+var a = document.createElement("a");
+a.className = "shop-card" + (p.wide? " wide": "") + (recommended? " recommended": "");
+a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+a.innerHTML =
+(recommended? '<span class="rec-badge">'+(grade? "依年級建議": "完整訓練建議")+'</span>': '') +
+'<span class="shop-icon" aria-hidden="true">'+p.emoji+'</span><b>'+p.name+'</b><span>'+p.note+'</span>' +
+'<span class="go">前往蝦皮賣場 →</span>';
+grid.appendChild(a);
+});
+
+/* copyable summary */
+var weakNames = min===3? "無明顯弱項":
+weakest.map(function(i){ return ABILITIES[i].name;}).join("、");
+summaryText =
+"\n" +
+(grade? "年級："+grade+"\n": "") +
+"總分："+total+"／12（作答時間 "+fmtTime(elapsedSec)+"）\n" +
+ABILITIES.map(function(ab,i){ return ab.name+"："+scores[i]+"／3";}).join("\n") + "\n" +
+"優先補強："+weakNames+"\n" +
+version + "\n" +
+"希望協助確認適合的冊別與版本。";
+$("copyOk").textContent = "";
+
+$("quiz").classList.add("hidden");
+$("result").classList.remove("hidden");
+window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("copyBtn").addEventListener("click", function(){
+function done(){ $("copyOk").textContent = "判讀摘要已複製，可貼至好懂學官方 Line。";}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = summaryText;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch(e){ $("copyOk").textContent = "複製未成功，請截圖本頁判讀結果後傳至官方 Line。";}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(summaryText).then(done, fallback);
+} else { fallback();}
+});
+
+$("retakeBtn").addEventListener("click", function(){
+answers = new Array(QUESTIONS.length).fill(-1);
+current = 0;
+$("result").classList.add("hidden");
+$("intro").classList.remove("hidden");
+window.scrollTo({top:0, behavior:"smooth"});
+});
+})();
+</script>
+</body>
+</html>

@@ -135,7 +135,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align
 .btn.ghost:disabled{opacity:.38;cursor:not-allowed}
 /* ---------- result ---------- */
 .score-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.score-num{font-family:"Noto Serif TC",serif;font-size:3.4rem;font-weight:900;line-height:1;color:var(--brand-strong)}
+.score-num{font-family:"Noto Serif TC",serif;font-size:4.2rem;font-weight:900;line-height:1;color:var(--brand-strong)}
 .score-num small{font-size:1.2rem;color:var(--muted);font-weight:700}
 .score-meta{flex:1 1 260px}
 .score-meta h2{margin-bottom:4px}
@@ -152,8 +152,23 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align
 .bar-fill.low{background:var(--accent)}
 .bar-fill.zero{background:var(--danger)}
 .bar-row p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
-.diagnosis{border:2px solid var(--accent);background:var(--accent-soft);border-radius:16px;padding:18px;margin-top:22px}
-.diagnosis h3{margin-bottom:6px}
+
+/* radar result */
+.radar-wrap{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:10px 6px 2px;margin-top:20px}
+.radar-wrap svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.score-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.score-tile{border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 8px 12px;text-align:center}
+.score-tile .e{font-size:1.7rem;line-height:1.25;display:block}
+.score-tile .nm{font-weight:800;font-size:.92rem;line-height:1.35;display:block;min-height:2.5em}
+.score-tile .num{font-size:2.1rem;font-weight:900;line-height:1.15;color:var(--brand-strong)}
+.score-tile .num small{font-size:1rem;color:var(--muted)}
+.score-tile.weak{border-color:var(--danger);background:var(--danger-soft)}
+.score-tile.weak .num{color:var(--danger)}
+.score-tile .tag{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:900;border-radius:99px;padding:1px 10px;background:var(--brand-soft);color:var(--brand-strong)}
+.score-tile.weak .tag{background:var(--danger);color:#fff}
+@media (max-width:640px){.score-tiles{grid-template-columns:1fr 1fr}.score-tile .nm{min-height:0}}
+.diagnosis{border:2px solid var(--danger);background:var(--danger-soft);border-radius:16px;padding:14px 18px;margin-top:14px;text-align:center}
+.diagnosis h3{margin:0;font-size:1.2rem}
 .diagnosis p{margin:0}
 .version-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:18px;margin-top:14px}
 .version-badge{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;color:var(--brand-strong);white-space:nowrap}
@@ -231,7 +246,6 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center;lin
 .grade-btn:hover{border-color:var(--brand)}
 .progress i{background:linear-gradient(90deg,var(--brand),var(--accent))}
 .bar-fill{background:linear-gradient(90deg,var(--brand-strong),var(--brand))}
-#diagTitle::before{content:"🎯 "}
 .version-badge::before{content:"📘 "}
 .qtag{font-size:.88rem;padding:4px 14px}
 @media (max-width:640px){.hero-abilities{grid-template-columns:1fr 1fr}}
@@ -364,10 +378,10 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center;lin
 <p class="muted" style="margin:0" id="resultMeta"></p>
 </div>
 </div>
-<div class="bars" id="bars"></div>
+<div class="radar-wrap"><svg id="radar" viewBox="0 0 440 380" role="img" aria-label="四項能力雷達圖，紅點為最需要補強的能力"></svg></div>
+<div class="score-tiles" id="scoreTiles"></div>
 <div class="diagnosis">
 <h3 id="diagTitle"></h3>
-<p id="diagText"></p>
 </div>
 <div class="version-box">
 <div class="version-badge" id="versionBadge"></div>
@@ -378,7 +392,7 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center;lin
 <button type="button" class="btn" id="retakeBtn">🔄 重新檢測</button>
 </div>
 <p class="copy-ok" id="copyOk" aria-live="polite"></p>
-<p class="small muted" style="margin:6px 0 0">判讀摘要可貼至好懂學官方 Line，並告知孩子年級，將協助確認對應的冊別與版本。本檢測每項能力 3 題，屬初步判讀，不能取代完整測驗；若結果與平時表現落差較大，建議間隔數日後再次檢測。</p>
+<p class="small muted" style="margin:6px 0 0">複製摘要貼至官方 Line，協助確認冊別與版本。每項 3 題，屬初步判讀。</p>
 </div>
 
 <div class="card">
@@ -478,8 +492,8 @@ exp:"光合作用利用二氧化碳與水製造養分，並釋放氧氣。"},
 options:["冰融化","糖溶解","鐵釘生鏽","玻璃破裂"], answer:2,
 exp:"生鏽生成了新物質，屬於化學變化；融化、溶解與破裂均未生成新物質，屬於物理變化。"},
 { ability:0, text:"地球自轉一圈約需多少時間？",
-options:["1 小時","12 小時","365 天","24 小時"], answer:3,
-exp:"地球自轉一圈約需 24 小時，造成晝夜交替；約 365 天為地球繞太陽公轉一圈的時間。"},
+options:["約 12 小時","約 30 天","約 365 天","約 24 小時"], answer:3,
+exp:"地球自轉一圈約需 24 小時，造成晝夜交替；約 365 天為地球繞太陽公轉一圈的時間，約 30 天則接近月相變化的週期。"},
 { ability:1, text:"酵素活性與溫度關係如下圖。活性最高時的溫度為何？", visual:ENZYME_CHART,
 options:["35°C","45°C","25°C","55°C"], answer:1,
 exp:"判讀折線圖時，先找出曲線最高點，再對照橫軸溫度。活性 100 為最高，對應溫度為 45°C。"},
@@ -490,23 +504,23 @@ exp:"長條圖中週三的降雨量為 20 mm，為一週之中最高。"},
 options:["甲","丙","乙","三者相同"], answer:2,
 exp:"密度＝質量÷體積。甲為 2 g/cm³、乙為 3 g/cm³、丙為 1 g/cm³，故乙的密度最大。"},
 { ability:2, text:"植物放在黑暗處三天後，葉片澱粉檢測呈現黃褐色（無澱粉）。由此可推論下列何者？",
-options:["呼吸作用停止","光合作用需要光","葉片死亡","澱粉被蟲吃掉"], answer:1,
-exp:"黑暗中葉片無法進行光合作用製造澱粉，原有澱粉亦逐漸消耗，檢測呈黃褐色，顯示光合作用需要光。"},
+options:["呼吸作用停止","光合作用需要光","葉片已經死亡","根部吸收養分製造澱粉"], answer:1,
+exp:"黑暗中葉片無法進行光合作用製造澱粉，原有澱粉亦逐漸被呼吸作用消耗，檢測呈黃褐色，顯示光合作用需要光；根部吸收的是水分與礦物質，不能製造澱粉。"},
 { ability:2, text:"冬天窗戶內側出現水珠，主要原因是下列何者？",
-options:["室內水蒸氣遇冷凝結","窗外雨水滲入","玻璃融化","空氣液化"], answer:0,
-exp:"室內空氣中的水蒸氣接觸冰冷的玻璃，溫度下降而凝結成小水珠，附著於窗戶內側。"},
+options:["玻璃吸收空氣中的水分後釋出","室內水蒸氣遇冷凝結成水珠","室外雨水沿玻璃縫隙滲入室內","空氣中的氧氣遇冷凝結成水珠"], answer:1,
+exp:"室內空氣中的水蒸氣接觸冰冷的玻璃，溫度下降而凝結成小水珠，附著於窗戶內側；水珠並非雨水滲入，也不是氧氣凝結而成。"},
 { ability:2, text:"相同體積的木塊與鐵塊放入水中，木塊浮、鐵塊沉。由此可知下列何者？",
-options:["木塊質量較大","木塊體積較大","水對鐵塊沒有浮力","鐵塊密度較大"], answer:3,
-exp:"兩者體積相同，鐵塊質量較大，密度大於水而下沉；木塊密度小於水而上浮。水對兩者均有浮力作用。"},
-{ ability:3, text:"探討光照強度對植物生長的影響，下列何者是操縱變因？",
+options:["鐵塊密度較大","木塊質量較大","木塊密度大於水","水對鐵塊沒有浮力"], answer:0,
+exp:"兩者體積相同，鐵塊質量較大，密度大於水而下沉；木塊密度小於水而上浮。水對兩者均有浮力作用，鐵塊下沉是因重力大於浮力。"},
+{ ability:3, text:"將兩盆種類、大小相同的植物，分別放在明亮窗邊與陰暗處，澆水量等其餘條件相同，觀察生長差異。此實驗的操縱變因是何者？",
 options:["植物種類","澆水量","光照強度","盆栽大小"], answer:2,
-exp:"操縱變因是實驗中刻意改變的因素。本實驗探討光照強度的影響，故光照強度為操縱變因，其餘條件應保持相同。"},
+exp:"操縱變因是實驗中刻意改變的因素。兩盆植物只有放置位置的光照強度不同，故光照強度為操縱變因；植物種類、澆水量與盆栽大小均保持相同，屬控制變因。"},
 { ability:3, text:"實驗組與對照組除了要探討的因素外，其他條件應如何處理？",
-options:["全部不同","保持相同","隨意設定","只控制一項"], answer:1,
+options:["保持相同","只控制一項即可","對照組條件不必控制","隨實驗進度再調整"], answer:0,
 exp:"除操縱變因外，其餘條件須保持相同，兩組結果的差異才能歸因於所探討的因素。"},
 { ability:3, text:"測量同一物體長度三次得 10.1、10.2、15.0 公分，下列處理何者最合理？",
-options:["取平均","取最大值","取最小值","檢查是否測量錯誤，必要時重測"], answer:3,
-exp:"15.0 公分與其餘兩次測量差異過大，屬異常值。應先檢查是否測量或記錄錯誤，必要時重新測量，不宜直接平均。"}
+options:["將三個數值直接平均記錄","直接刪除 15.0，不必確認原因","以 15.0 為準，捨棄其餘數據","檢查測量過程，必要時重新測量"], answer:3,
+exp:"15.0 公分與其餘兩次測量差異過大，屬異常值。應先檢查是否測量或記錄錯誤，必要時重新測量；未確認原因前，不宜直接平均或刪除。"}
 ];
 
 var PRODUCTS = [
@@ -636,29 +650,24 @@ var weakCount = scores.filter(function(s){ return s<=1;}).length;
 var version, versionReason;
 if(total>=10 && min>=2){
 version = "建議版本：衝刺版";
-versionReason = "四項能力均達尚可以上，基礎與判讀能力穩固。建議選擇衝刺版，以較高難度的實驗與圖表題維持手感，並針對會考規格進行限時訓練。";
+versionReason = "四項穩固，衝刺版限時訓練。";
 } else if(total<=5 || weakCount>=3){
 version = "建議版本：基礎版";
-versionReason = "多項能力尚在建立階段，建議選擇基礎版，由觀念建立與基本題型逐步累積，待各項能力穩定後再銜接標準版，避免直接進入高難度題目而影響學習信心。";
+versionReason = "先打底，基礎版逐步累積。";
 } else {
 version = "建議版本：標準版";
-versionReason = "整體具備一定基礎，建議選擇標準版，並依下方判讀優先加強卡點能力；待該項能力穩定後，可再銜接衝刺版。";
+versionReason = "標準版，優先補紅點能力。";
 }
 
-/* diagnosis */
-var diagTitle, diagText;
+/* diagnosis: one short line, chart carries the detail */
+var SHORT = ["基本知識","資料閱讀","推論應用","探究數據"];
+var diagTitle;
 if(min===3){
-diagTitle = "判讀：四項能力表現均衡且穩固";
-diagText = "本次檢測四項能力均全數答對，概念、圖表判讀、推論與實驗設計均無明顯弱點。後續重點在於維持訓練強度，並以完整回數的限時練習確認穩定度。";
+diagTitle = "✅ 四項均衡穩固";
 } else {
-var names = weakest.map(function(i){ return "「"+ABILITIES[i].name+"」";}).join("、");
-diagTitle = weakest.length>1
-? "判讀：目前優先補強 "+names
-: "判讀：目前主要卡點為 "+names;
-diagText = weakest.map(function(i){ return ABILITIES[i].weak;}).join(" ");
-if(weakest.indexOf(1) === -1 && scores[1]<=1){
-diagText += " " + ABILITIES[1].weak;
-}
+diagTitle = "🔴 最需要補：" + weakest.map(function(i){
+return ABILITIES[i].emoji+" "+SHORT[i]+" "+scores[i]+"/3";
+}).join("、");
 }
 
 /* header */
@@ -670,24 +679,52 @@ metaParts.push("作答時間 "+fmtTime(elapsedSec));
 metaParts.push("答對 "+total+"／12 題");
 $("resultMeta").textContent = metaParts.join("・");
 
-/* bars */
-var bars = $("bars");
-bars.innerHTML = "";
-ABILITIES.forEach(function(ab, i){
-var s = scores[i], st = statusOf(s);
-var row = document.createElement("div");
-row.className = "bar-row";
-var fillCls = s===0? "bar-fill zero": (s===1? "bar-fill low": "bar-fill");
-row.innerHTML =
-'<div class="bar-head"><b>'+ab.emoji+' 能力 '+(i+1)+'｜'+ab.name+'</b>' +
-'<span class="status '+st.cls+'">'+s+'／3・'+st.label+'</span></div>' +
-'<div class="bar-track"><div class="'+fillCls+'" style="width:'+(s/3*100)+'%"></div></div>' +
-'<p>'+ab.desc+'。'+(s>=2? ab.strong: ab.weak)+'</p>';
-bars.appendChild(row);
+/* radar chart + big-number tiles (replaces text description) */
+var cx=220, cy=190, R=105;
+var angles=[-90,0,90,180];
+function pt(i,frac){
+var a=angles[i]*Math.PI/180;
+return [cx+R*frac*Math.cos(a), cy+R*frac*Math.sin(a)];
+}
+function poly(frac){
+return [0,1,2,3].map(function(i){var p=pt(i,frac);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+}
+var svg="";
+[1,2/3,1/3].forEach(function(f){
+svg+='<polygon points="'+poly(f)+'" fill="var(--surface)" fill-opacity="'+(f===1?"0.55":"0.35")+'" stroke="var(--line)" stroke-width="1.5"/>';
+});
+[0,1,2,3].forEach(function(i){
+var p=pt(i,1);
+svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--line)" stroke-width="1.5"/>';
+});
+var dataPts=[0,1,2,3].map(function(i){var p=pt(i,scores[i]/3);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+svg+='<polygon points="'+dataPts+'" fill="var(--brand)" fill-opacity="0.38" stroke="var(--brand-strong)" stroke-width="3.5" stroke-linejoin="round"/>';
+var labelPos=[[220,52,"middle"],[368,182,"middle"],[220,338,"middle"],[72,182,"middle"]];
+[0,1,2,3].forEach(function(i){
+var p=pt(i,scores[i]/3);
+var isWeak = min<3 && scores[i]===min;
+svg+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(isWeak?11:7)+'" fill="'+(isWeak?"#d92d20":"var(--brand-strong)")+'" stroke="#fff" stroke-width="3"/>';
+var lp=labelPos[i];
+svg+='<text x="'+lp[0]+'" y="'+lp[1]+'" text-anchor="'+lp[2]+'" font-size="19" font-weight="900" fill="'+(isWeak?"#d92d20":"var(--ink)")+'">'+ABILITIES[i].emoji+" "+SHORT[i]+'</text>';
+svg+='<text x="'+lp[0]+'" y="'+(lp[1]+28)+'" text-anchor="'+lp[2]+'" font-size="24" font-weight="900" fill="'+(isWeak?"#d92d20":"var(--brand-strong)")+'">'+scores[i]+'/3</text>';
+});
+$("radar").innerHTML=svg;
+
+var tiles=$("scoreTiles");
+tiles.innerHTML="";
+ABILITIES.forEach(function(ab,i){
+var isWeak = min<3 && scores[i]===min;
+var st=statusOf(scores[i]);
+var d=document.createElement("div");
+d.className="score-tile"+(isWeak?" weak":"");
+d.innerHTML='<span class="e" aria-hidden="true">'+ab.emoji+'</span>'+
+'<span class="nm">'+SHORT[i]+'</span>'+
+'<div class="num">'+scores[i]+'<small>/3</small></div>'+
+'<span class="tag">'+(isWeak?"🔴 最需要補":st.label)+'</span>';
+tiles.appendChild(d);
 });
 
 $("diagTitle").textContent = diagTitle;
-$("diagText").textContent = diagText;
 $("versionBadge").textContent = version;
 $("versionText").textContent = versionReason;
 

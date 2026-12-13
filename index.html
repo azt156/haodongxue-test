@@ -9,7 +9,7 @@
 <meta name="description" content="12 題檢測國中自然科四項能力：基本知識與概念、科學資料閱讀與理解、推論與應用、探究規劃與數據分析，完成後立即判讀弱項與建議版本。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
 --bg:#e7edf3; --surface:#ffffff; --surface-2:#eef3f8; --ink:#1f2d3a; --muted:#5b6d7d;
@@ -38,6 +38,7 @@ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit; cursor:pointer}
+svg text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:920px;margin:0 auto;padding:20px 16px 56px}
 /* ---------- header / hero ---------- */
 .brandrow{display:flex;align-items:center;gap:12px;padding:6px 2px 18px}
@@ -52,7 +53,7 @@ color:#fff;border-radius:26px;padding:34px 28px 28px;box-shadow:var(--shadow);po
 @media (prefers-color-scheme: dark){.hero{background:linear-gradient(150deg,#142433,#2f5b82 72%)}}
 .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border:2px solid rgba(255,255,255,.16);border-radius:50%}
 .hero::before{content:"";position:absolute;right:-20px;top:-20px;width:130px;height:130px;border:2px solid rgba(255,255,255,.12);border-radius:50%}
-.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.25;margin:0 0 12px;position:relative;z-index:1}
+.hero h1{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.25;margin:0 0 12px;position:relative;z-index:1}
 .hero p{margin:0;max-width:38em;color:rgba(255,255,255,.92);position:relative;z-index:1}
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
 .hstat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;min-width:104px}
@@ -60,7 +61,7 @@ color:#fff;border-radius:26px;padding:34px 28px 28px;box-shadow:var(--shadow);po
 .hstat span{font-size:.82rem;color:rgba(255,255,255,.85)}
 /* ---------- cards & sections ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;margin-top:18px;box-shadow:0 6px 22px rgba(34,54,74,.08)}
-.card h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;margin:0 0 8px;line-height:1.4}
+.card h2{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1.35rem;margin:0 0 8px;line-height:1.4}
 .card h3{font-size:1.05rem;margin:0 0 6px}
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
@@ -135,7 +136,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align
 .btn.ghost:disabled{opacity:.38;cursor:not-allowed}
 /* ---------- result ---------- */
 .score-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.score-num{font-family:"Noto Serif TC",serif;font-size:4.2rem;font-weight:900;line-height:1;color:var(--brand-strong)}
+.score-num{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:4.2rem;font-weight:900;line-height:1;color:var(--brand-strong)}
 .score-num small{font-size:1.2rem;color:var(--muted);font-weight:700}
 .score-meta{flex:1 1 260px}
 .score-meta h2{margin-bottom:4px}
@@ -171,7 +172,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align
 .diagnosis h3{margin:0;font-size:1.2rem}
 .diagnosis p{margin:0}
 .version-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:18px;margin-top:14px}
-.version-badge{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;color:var(--brand-strong);white-space:nowrap}
+.version-badge{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1.5rem;font-weight:900;color:var(--brand-strong);white-space:nowrap}
 .version-box p{flex:1 1 260px;margin:0}
 .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .result-actions .btn{flex:1 1 200px}
@@ -518,9 +519,9 @@ exp:"操縱變因是實驗中刻意改變的因素。兩盆植物只有放置位
 { ability:3, text:"實驗組與對照組除了要探討的因素外，其他條件應如何處理？",
 options:["保持相同","只控制一項即可","對照組條件不必控制","隨實驗進度再調整"], answer:0,
 exp:"除操縱變因外，其餘條件須保持相同，兩組結果的差異才能歸因於所探討的因素。"},
-{ ability:3, text:"測量同一物體長度三次得 10.1、10.2、15.0 公分，下列處理何者最合理？",
-options:["將三個數值直接平均記錄","直接刪除 15.0，不必確認原因","以 15.0 為準，捨棄其餘數據","檢查測量過程，必要時重新測量"], answer:3,
-exp:"15.0 公分與其餘兩次測量差異過大，屬異常值。應先檢查是否測量或記錄錯誤，必要時重新測量；未確認原因前，不宜直接平均或刪除。"}
+{ ability:3, text:"測量同一物體長度三次，得 10.1、10.2、15.0 公分。其中 15.0 公分與另外兩次差異過大，確認為異常值。下列計算方式何者最合理？",
+options:["三個數值直接平均，以約 11.8 公分記錄","刪除 10.1 公分，將 10.2 與 15.0 公分平均","以 15.0 公分為準，捨棄其餘兩次數據","刪除異常值 15.0 公分，將 10.1 與 10.2 公分平均"], answer:3,
+exp:"15.0 公分與 10.1、10.2 公分差異過大，屬異常值；若三個數值直接平均，結果約 11.8 公分，會被異常值拉偏。正確處理是先刪除異常值 15.0 公分，再將其餘兩次平均：(10.1＋10.2)÷2＝10.15 公分。"}
 ];
 
 var PRODUCTS = [
